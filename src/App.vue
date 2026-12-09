@@ -1,66 +1,53 @@
-<script>
+<script setup>
+import { computed, onMounted, ref } from 'vue'
 import FilterPanel from './components/FilterPanel.vue'
 import ItemList from './components/ItemList.vue'
-import { filters, loadItems, prepareItem, scenarios } from './catalogData.js'
+import { filtersFor, loadItems, prepareItem, scenarios } from './catalogData.js'
+import { selectItems } from './itemFilter.js'
 
-export default {
-  components: { FilterPanel, ItemList },
-  data() {
-    return {
-      items: [],
-      filter: 'all',
-      filters,
-      query: '',
-      title: '',
-      titleError: '',
-      loading: true,
-      error: '',
-      scenario: scenarios[0].id,
-      scenarios,
-    }
-  },
-  computed: {
-    visibleItems() {
-      const query = this.query.trim().toLocaleLowerCase('ru')
-      return this.items.filter(item => item.title.toLocaleLowerCase('ru').includes(query)
-        && (this.filter === 'all' || this.filter === item.status))
-    },
-    itemCount() {
-      return this.visibleItems.length
-    },
-  },
-  mounted() {
-    void this.reload()
-  },
-  methods: {
-    async reload() {
-      this.loading = true
-      this.error = ''
-      try {
-        this.items = await loadItems(this.scenario)
-      } catch (failure) {
-        this.items = []
-        this.error = failure.message
-      } finally {
-        this.loading = false
-      }
-    },
-    addItem() {
-      const title = this.title.trim()
-      if (!title) {
-        this.titleError = 'Введите название записи.'
-        return
-      }
-      this.items = [...this.items, prepareItem({ id: crypto.randomUUID(), title, status: 'new' })]
-      this.query = ''
-      this.filter = 'all'
-      this.title = ''
-      this.titleError = ''
-    },
-    removeItem(id) {
-      this.items = this.items.filter(item => item.id !== id)
-    },
-  },
+const items = ref([])
+const filter = ref('all')
+const query = ref('')
+const title = ref('')
+const titleError = ref('')
+const loading = ref(true)
+const error = ref('')
+const scenario = ref(scenarios[0].id)
+const filters = computed(() => filtersFor(scenario.value))
+const visibleItems = computed(() => selectItems(items.value, query.value, filter.value))
+const itemCount = computed(() => visibleItems.value.length)
+
+onMounted(reload)
+
+async function reload() {
+  filter.value = 'all'
+  loading.value = true
+  error.value = ''
+  try {
+    items.value = await loadItems(scenario.value)
+  } catch (failure) {
+    items.value = []
+    error.value = failure.message
+  } finally {
+    loading.value = false
+  }
+}
+
+function addItem() {
+  const name = title.value.trim()
+  if (!name) {
+    titleError.value = 'Введите название записи.'
+    return
+  }
+  items.value = [...items.value, prepareItem({ id: crypto.randomUUID(), title: name, status: 'new' })]
+  query.value = ''
+  filter.value = 'all'
+  title.value = ''
+  titleError.value = ''
+}
+
+function removeItem(id) {
+  items.value = items.value.filter(item => item.id !== id)
 }
 </script>
 
