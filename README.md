@@ -1,2 +1,28 @@
-# trpo-practice-12-15
-Практические работы №12–15 по технологиям разработки программного обеспечения
+# Практические работы №12–15 по технологиям разработки программного обеспечения
+
+| Работа | Что проверять | Ветка |
+|---|---|---|
+| №12 | Каталог задач на Options API | [main](https://github.com/Toxic-005/trpo-practice-12-15/tree/main) |
+| №13 | Миграция каталога на Composition API | [composition-api](https://github.com/Toxic-005/trpo-practice-12-15/tree/composition-api) |
+| №14 | Аудит каталога, тесты и замеры | [quality](https://github.com/Toxic-005/trpo-practice-12-15/tree/quality) |
+| №15 | Менеджер прогноза Open-Meteo | [weather-manager](https://github.com/Toxic-005/trpo-practice-12-15/tree/weather-manager/weather-manager) |
+
+## №12. Каталог задач
+
+Требуется Node.js 22.18+ в ветке 22 или Node.js 24.12+. Каркас подготовлен на основе официального генератора `npm create vue@latest -- --default --bare catalog-template` и приведён к JavaScript.
+
+```bash
+git clone https://github.com/Toxic-005/trpo-practice-12-15.git
+cd trpo-practice-12-15
+npm ci
+npm run dev
+npm run build
+```
+
+Откройте адрес из терминала. В форме проверки состояний выберите сценарий загрузки, ошибки или пустого списка. Для проверки обычной работы выберите «Данные каталога», найдите задачу по названию, примените фильтр, добавьте запись и удалите её.
+
+- `src/data` содержит оригинальные JSON из архива №12. Импорт Vite даёт приложению локальные данные без API. Промежуточные состояния воспроизводятся через асинхронный сценарий.
+- `App.vue` владеет состоянием в `data`. В `computed` вычисляются видимый список и счётчик. `methods` загружают, добавляют и удаляют записи, а `mounted` запускает загрузку.
+- `FilterPanel` и `ItemList` получают данные через props. `ItemCard` отправляет ID через emits, список передаёт событие в `App`. В цикле `v-for` ключом служит ID записи.
+
+[Результаты проверки в Chromium](docs/checklist-12.md).
