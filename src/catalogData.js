@@ -4,7 +4,7 @@ import states from './data/ui_states.json'
 import items13 from './data/practice13/items.json'
 import edgeCases from './data/practice13/edge_cases.json'
 import brokenItems from './data/practice14/broken_items.json'
-import { prepareTitle } from './itemFilter.js'
+import { indexItem } from './itemFilter.js'
 
 const stateLabels = {
   success: 'Данные каталога',
@@ -36,7 +36,7 @@ export function filtersFor(scenario) {
 
 export function prepareItem(item) {
   const status = typeof item.active === 'boolean' ? (item.active ? 'active' : 'inactive') : item.status
-  return { ...item, title: prepareTitle(item.title), status, statusLabel: statusLabels.get(status) ?? 'Без статуса' }
+  return indexItem({ ...item, status, statusLabel: statusLabels.get(status) ?? 'Без статуса' })
 }
 
 export async function loadItems(id) {
