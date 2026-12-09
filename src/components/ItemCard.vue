@@ -1,8 +1,6 @@
-<script>
-export default {
-  props: { item: { type: Object, required: true } },
-  emits: ['remove'],
-}
+<script setup>
+defineProps({ item: { type: Object, required: true } })
+defineEmits(['remove'])
 </script>
 
 <template>
