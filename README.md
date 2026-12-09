@@ -1,28 +1,25 @@
-# Практические работы №12–15 по технологиям разработки программного обеспечения
+# Практические работы по ТРПО
 
-| Работа | Что проверять | Ветка |
-|---|---|---|
-| №12 | Каталог задач на Options API | [main](https://github.com/Toxic-005/trpo-practice-12-15/tree/main) |
-| №13 | Миграция каталога на Composition API | [composition-api](https://github.com/Toxic-005/trpo-practice-12-15/tree/composition-api) |
-| №14 | Аудит каталога, тесты и замеры | [quality](https://github.com/Toxic-005/trpo-practice-12-15/tree/quality) |
-| №15 | Менеджер прогноза Open-Meteo | [weather-manager](https://github.com/Toxic-005/trpo-practice-12-15/tree/weather-manager/weather-manager) |
+Четыре самостоятельных проекта на Vue 3. В каждой папке есть исходные данные, инструкция запуска и результаты проверок.
 
-## №12. Каталог задач
+| Работа | Результат | Инструкция |
+| --- | --- | --- |
+| [№12](pr12/) | Каталог задач на Options API | [pr12/README.md](pr12/README.md) |
+| [№13](pr13/) | Миграция каталога на Composition API | [pr13/README.md](pr13/README.md) |
+| [№14](pr14/) | Аудит, автотесты и замеры производительности | [pr14/README.md](pr14/README.md) |
+| [№15](pr15/) | Погодный менеджер Open-Meteo с офлайн-режимом | [pr15/README.md](pr15/README.md) |
 
-Требуется Node.js 22.18+ в ветке 22 или Node.js 24.12+. Каркас подготовлен на основе официального генератора `npm create vue@latest -- --default --bare catalog-template` и приведён к JavaScript.
+## Запуск
+
+Нужен Node.js 22.18+ в ветке 22 или Node.js 24.12+. Клонируйте репозиторий и перейдите в папку нужной работы. Например, для №12 выполните следующие команды.
 
 ```bash
 git clone https://github.com/Toxic-005/trpo-practice-12-15.git
-cd trpo-practice-12-15
+cd trpo-practice-12-15/pr12
 npm ci
 npm run dev
-npm run build
 ```
 
-Откройте адрес из терминала. В форме проверки состояний выберите сценарий загрузки, ошибки или пустого списка. Для проверки обычной работы выберите «Данные каталога», найдите задачу по названию, примените фильтр, добавьте запись и удалите её.
+Адрес приложения появится в терминале. Production-сборка запускается командой `npm run build` из папки каждой работы. В №14 и №15 также есть команда `npm test`.
 
-- `src/data` содержит оригинальные JSON из архива №12. Импорт Vite даёт приложению локальные данные без API. Промежуточные состояния воспроизводятся через асинхронный сценарий.
-- `App.vue` владеет состоянием в `data`. В `computed` вычисляются видимый список и счётчик. `methods` загружают, добавляют и удаляют записи, а `mounted` запускает загрузку.
-- `FilterPanel` и `ItemList` получают данные через props. `ItemCard` отправляет ID через emits, список передаёт событие в `App`. В цикле `v-for` ключом служит ID записи.
-
-[Результаты проверки в Chromium](docs/checklist-12.md).
+История отдельных этапов доступна в ветках [`composition-api`](https://github.com/Toxic-005/trpo-practice-12-15/tree/composition-api), [`quality`](https://github.com/Toxic-005/trpo-practice-12-15/tree/quality) и [`weather-manager`](https://github.com/Toxic-005/trpo-practice-12-15/tree/weather-manager).
